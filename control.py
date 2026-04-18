@@ -57,7 +57,7 @@ def main():
     fig, axes = plt.subplots(len(eeg_channels), 1, figsize=(10, 8), sharex=True)
     lines = [ax.plot(np.arange(buffer_len), np.zeros(buffer_len), lw=1)[0] for ax in axes]
 
-    def update():
+    def update(frame):
         new_data = board.get_board_data() # get data
         if new_data.shape[1] > 0:
             for i, channel in enumerate(eeg_channels):
@@ -91,7 +91,7 @@ def main():
         return lines
 
     try:
-        FuncAnimation(fig, update, interval=50, blit=True, cache_frame_data=False)
+        ani = FuncAnimation(fig, update, interval=50, blit=True, cache_frame_data=False)
         plt.show()
     finally:
         board.stop_stream()
